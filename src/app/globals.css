@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Design plan (see /docs/design-plan.md for the full rationale):
+  - Base neutrals: cool graphite/paper, not warm cream — keeps the calendar
+    grid quiet so the two domain accents (time, money) carry the meaning.
+  - time  (cobalt,  hsl(226 64% 52%)) -> schedule blocks, time-based UI
+  - money (gold,    hsl(38 92% 50%))  -> budget/expense UI
+  - Signature element: the day-cell "commitment ring" (defined in
+    components/calendar) uses these two hues together.
+*/
+
+@layer base {
+  :root {
+    --background: 220 20% 98%;
+    --foreground: 222 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 30% 12%;
+
+    --primary: 226 64% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 20% 94%;
+    --secondary-foreground: 222 30% 16%;
+
+    --muted: 220 16% 93%;
+    --muted-foreground: 222 15% 32%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 24 40% 12%;
+
+    --destructive: 4 78% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 16% 88%;
+    --input: 220 16% 88%;
+    --ring: 226 64% 52%;
+
+    --time: 226 64% 52%;
+    --time-subtle: 226 70% 95%;
+    --money: 38 92% 50%;
+    --money-subtle: 38 90% 94%;
+
+    --success: 152 55% 40%;
+    --warning: 32 90% 52%;
+
+    --radius: 0.75rem;
+
+    --font-display: "Fraunces", ui-serif, Georgia, serif;
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  .dark {
+    --background: 222 26% 8%;
+    --foreground: 220 20% 94%;
+
+    --card: 222 24% 11%;
+    --card-foreground: 220 20% 94%;
+
+    --popover: 222 24% 11%;
+    --popover-foreground: 220 20% 94%;
+
+    --primary: 226 74% 64%;
+    --primary-foreground: 222 30% 10%;
+
+    --secondary: 222 20% 16%;
+    --secondary-foreground: 220 20% 92%;
+
+    --muted: 222 18% 16%;
+    --muted-foreground: 220 14% 70%;
+
+    --accent: 38 88% 58%;
+    --accent-foreground: 24 40% 10%;
+
+    --destructive: 4 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 18% 20%;
+    --input: 222 18% 20%;
+    --ring: 226 74% 64%;
+
+    --time: 226 74% 64%;
+    --time-subtle: 226 40% 20%;
+    --money: 38 88% 58%;
+    --money-subtle: 38 50% 20%;
+
+    --success: 152 48% 48%;
+    --warning: 32 85% 58%;
+  }
+}
+
+@layer base {
+  html {
+    /* Bumps every rem-based Tailwind text size up ~6% app-wide — a cheap,
+       broad lever for "everything feels small" without having to touch
+       every component's className individually. */
+    font-size: 17px;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    line-height: 1.55;
+  }
+  ::selection {
+    @apply bg-primary/20;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/70 backdrop-blur-xl border border-border/60;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Minimal styling for the Tiptap notes editor — kept out of Tailwind's
+   utility layer since it targets ProseMirror's own generated markup. */
+.tiptap-content p {
+  margin: 0 0 0.5em;
+}
+.tiptap-content ul {
+  list-style: disc;
+  padding-left: 1.25em;
+  margin: 0 0 0.5em;
+}
+.tiptap-content a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+}
+.tiptap-content strong {
+  font-weight: 600;
+}
+.tiptap-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: hsl(var(--muted-foreground));
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
